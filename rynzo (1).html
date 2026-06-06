@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYNZO — Share Knowledge, Ace Your Goals</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #09090f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0eeff;
+    --muted: #7a7890;
+    --violet: #7c5cfc;
+    --violet-light: #a78bfa;
+    --violet-dim: rgba(124,92,252,0.15);
+    --violet-glow: rgba(124,92,252,0.35);
+    --cyan: #22d3ee;
+    --cyan-dim: rgba(34,211,238,0.12);
+    --pink: #f472b6;
+    --pink-dim: rgba(244,114,182,0.12);
+    --gold: #fbbf24;
+    --gold-dim: rgba(251,191,36,0.12);
+    --green: #34d399;
+    --green-dim: rgba(52,211,153,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(9,9,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  /* ===== RYNZO LOGO SVG ===== */
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--text);
+  }
+  .logo-svg-wrap {
+    width: 42px; height: 42px; flex-shrink: 0;
+  }
+  .logo-wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.85rem;
+    letter-spacing: 0.12em;
+    background: linear-gradient(135deg, #a78bfa 0%, #7c5cfc 40%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all 0.22s; text-decoration: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-ghost:hover { background: var(--surface2); border-color: var(--violet); }
+  .btn-violet {
+    background: var(--violet);
+    color: #fff;
+    box-shadow: 0 0 20px var(--violet-glow);
+  }
+  .btn-violet:hover { background: #6b4df0; transform: translateY(-1px); box-shadow: 0 0 32px var(--violet-glow); }
+  .btn-outline-violet {
+    background: transparent;
+    color: var(--violet-light);
+    border: 1px solid var(--violet);
+  }
+  .btn-outline-violet:hover { background: var(--violet-dim); }
+  .btn-lg { padding: 0.875rem 2rem; font-size: 1rem; border-radius: 10px; }
+
+  /* HERO */
+  .hero {
+    max-width: 1120px; margin: 0 auto;
+    padding: 7rem 2.5rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb-violet { width: 500px; height: 500px; background: rgba(124,92,252,0.18); top: -100px; left: -100px; }
+  .orb-cyan   { width: 300px; height: 300px; background: rgba(34,211,238,0.1); top: 200px; right: 0; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--violet-dim);
+    color: var(--violet-light);
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.78rem; font-weight: 600;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--violet);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 8px var(--violet);
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+    margin-bottom: 2rem; max-width: 44ch;
+  }
+
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    background: linear-gradient(135deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-item .label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* HERO VISUAL */
+  .hero-visual { position: relative; padding: 20px 28px; }
+
+  .upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,92,252,0.1);
+    animation: float 4s ease-in-out infinite;
+    position: relative; z-index: 1;
+  }
+  @keyframes float {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-14px); }
+  }
+
+  .upload-zone {
+    border: 2px dashed rgba(124,92,252,0.5);
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: var(--violet-dim);
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+  }
+  .upload-zone:hover {
+    background: rgba(124,92,252,0.2);
+    border-color: var(--violet);
+  }
+  .upload-icon { font-size: 2.75rem; margin-bottom: 0.75rem; }
+  .upload-zone h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;
+  }
+  .upload-zone p { font-size: 0.78rem; color: var(--muted); }
+
+  .recent-uploads h4 {
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .mini-note {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px;
+    background: var(--surface2);
+    border-radius: 10px;
+    margin-bottom: 7px;
+    border: 1px solid var(--border);
+  }
+  .note-type-badge {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .mini-note .note-name { font-size: 0.78rem; font-weight: 500; flex: 1; }
+  .mini-note .note-meta { font-size: 0.68rem; color: var(--muted); }
+
+  .floating-chip {
+    position: absolute;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.75rem; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    display: flex; align-items: center; gap: 6px;
+    z-index: 2;
+  }
+  .chip-1 { top: -12px; right: 0; }
+  .chip-2 { bottom: -8px; left: 0; }
+  .chip-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* SECTION */
+  section { padding: 5.5rem 2.5rem; position: relative; z-index: 1; }
+  .section-inner { max-width: 1120px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--violet-light);
+    background: var(--violet-dim);
+    border: 1px solid rgba(124,92,252,0.25);
+    border-radius: 6px; padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .section-sub { color: var(--muted); line-height: 1.75; max-width: 52ch; }
+
+  /* CATEGORIES */
+  .categories-bg { background: var(--surface); }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 14px; margin-top: 3rem;
+  }
+  .cat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none; color: var(--text);
+  }
+  .cat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 1px var(--violet), 0 12px 40px rgba(124,92,252,0.2);
+  }
+  .cat-emoji { font-size: 1.9rem; margin-bottom: 0.75rem; display: block; }
+  .cat-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; }
+  .cat-count { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+
+  /* NOTES GRID */
+  .notes-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-tab {
+    padding: 6px 16px;
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    font-size: 0.78rem; font-weight: 500;
+    background: transparent; cursor: pointer;
+    transition: all 0.2s; color: var(--muted);
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--violet); color: #fff;
+    border-color: var(--violet);
+    box-shadow: 0 0 14px var(--violet-glow);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+    text-decoration: none; color: var(--text);
+  }
+  .note-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 1px rgba(124,92,252,0.3), 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .note-card-cover {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.75rem;
+    position: relative;
+  }
+  .note-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(9,9,15,0.7);
+    border: 1px solid var(--border2);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.06em; color: var(--text);
+  }
+  .note-card-body { padding: 1.25rem; }
+  .note-subject {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--violet-light); margin-bottom: 0.4rem;
+  }
+  .note-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    line-height: 1.3; margin-bottom: 0.5rem;
+  }
+  .note-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
+  .note-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .note-author { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff;
+  }
+  .note-author-name { font-size: 0.75rem; font-weight: 500; }
+  .note-stats { display: flex; gap: 10px; font-size: 0.72rem; color: var(--muted); }
+
+  /* SEARCH */
+  .search-bar {
+    display: flex; align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 12px; padding: 8px 16px;
+    gap: 10px; max-width: 440px;
+    margin-bottom: 2.5rem;
+    transition: all 0.2s;
+  }
+  .search-bar:focus-within {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px var(--violet-dim);
+  }
+  .search-bar input {
+    border: none; outline: none; flex: 1;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; background: transparent;
+    color: var(--text);
+  }
+  .search-bar input::placeholder { color: var(--muted); }
+
+  /* UPLOAD SECTION */
+  .upload-section { background: var(--surface); }
+  .upload-section .section-tag { background: rgba(34,211,238,0.1); color: var(--cyan); border-color: rgba(34,211,238,0.25); }
+
+  .upload-form-card {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    color: var(--text); padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--violet); box-shadow: 0 0 0 2px var(--violet-dim); }
+  .form-group select option { background: var(--bg); color: var(--text); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .drop-zone-dark {
+    border: 2px dashed rgba(34,211,238,0.3);
+    border-radius: 14px;
+    padding: 2.75rem 2rem;
+    text-align: center;
+    background: var(--cyan-dim);
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 16px;
+  }
+  .drop-zone-dark:hover {
+    border-color: var(--cyan);
+    background: rgba(34,211,238,0.15);
+  }
+  .drop-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .drop-zone-dark h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 0.25rem; }
+  .drop-zone-dark p { font-size: 0.8rem; color: var(--muted); }
+
+  .upload-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .upload-benefits { padding-top: 0.5rem; }
+  .upload-benefits h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.35rem; font-weight: 700; margin-bottom: 1.75rem;
+  }
+  .benefit-item { display: flex; gap: 14px; margin-bottom: 1.5rem; align-items: flex-start; }
+  .benefit-icon {
+    width: 38px; height: 38px;
+    background: var(--violet-dim);
+    border: 1px solid rgba(124,92,252,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .benefit-text h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
+  .benefit-text p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* HOW IT WORKS */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 3rem; }
+  .how-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .how-card:hover { border-color: var(--violet); }
+  .how-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem; color: rgba(255,255,255,0.04);
+    position: absolute; top: 0.75rem; right: 1.25rem;
+    line-height: 1; pointer-events: none; letter-spacing: 0.05em;
+  }
+  .how-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1.25rem;
+  }
+  .how-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .how-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--bg); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 3rem; }
+  .testi-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-color: rgba(124,92,252,0.35); }
+  .testi-stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 1rem; letter-spacing: 3px; }
+  .testi-text { font-size: 0.88rem; line-height: 1.75; color: var(--text); margin-bottom: 1.25rem; font-style: italic; opacity: 0.85; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-info .name { font-weight: 600; font-size: 0.83rem; }
+  .testi-info .role { font-size: 0.72rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 4rem 2.5rem 2rem;
+    position: relative; z-index: 1;
+  }
+  .footer-inner { max-width: 1120px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.83rem; line-height: 1.7; max-width: 30ch; color: var(--muted); margin-top: 1rem; }
+  footer h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--text); margin-bottom: 1rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 0.6rem; }
+  footer ul a { text-decoration: none; color: var(--muted); font-size: 0.83rem; transition: color 0.2s; }
+  footer ul a:hover { color: var(--violet-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; transition: all 0.2s;
+    color: var(--muted); text-decoration: none;
+  }
+  .social-btn:hover { background: var(--violet); border-color: var(--violet); color: #fff; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .how-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .upload-two-col { grid-template-columns: 1fr; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <!-- RYNZO SVG LOGO MARK -->
+    <div class="logo-svg-wrap">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" width="42" height="42">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a78bfa"/>
+            <stop offset="55%" stop-color="#7c5cfc"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="0" y1="42" x2="42" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#7c5cfc" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <!-- Rounded square base -->
+        <rect width="42" height="42" rx="11" fill="url(#lg1)"/>
+        <!-- Inner glow ring -->
+        <rect x="2" y="2" width="38" height="38" rx="9.5" fill="none" stroke="url(#lg2)" stroke-width="1"/>
+        <!-- R letterform — stylized bolt/lightning shape representing knowledge flash -->
+        <!-- Vertical bar -->
+        <rect x="11" y="11" width="4" height="20" rx="2" fill="white"/>
+        <!-- Top arc of R -->
+        <path d="M15 11 Q26 11 26 17 Q26 23 15 23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- R leg diagonal -->
+        <line x1="15.5" y1="22" x2="27" y2="31" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Small accent dot -->
+        <circle cx="30" cy="13" r="2.5" fill="#22d3ee" opacity="0.9"/>
+      </svg>
+    </div>
+    <span class="logo-wordmark">RYNZO</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#browse">Browse</a></li>
+    <li><a href="#upload">Upload</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn btn-ghost">Log In</a>
+    <a href="#upload" class="btn btn-violet">Share Notes</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative; overflow:hidden;">
+  <div class="glow-orb orb-violet"></div>
+  <div class="glow-orb orb-cyan"></div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        India's #1 Notes Sharing Platform
+      </div>
+      <h1>Learn Smarter,<br><span class="grad">Rise Together</span></h1>
+      <p>Upload your class notes, study materials, and exam prep. Help thousands of students across India ace their exams — and discover notes from toppers.</p>
+      <div class="hero-cta">
+        <a href="#upload" class="btn btn-violet btn-lg">📤 Upload Notes</a>
+        <a href="#browse" class="btn btn-outline-violet btn-lg">Browse Notes</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="num">50K+</div>
+          <div class="label">Notes Shared</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">1.2L+</div>
+          <div class="label">Students</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">200+</div>
+          <div class="label">Subjects</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-chip chip-1">
+        <span class="chip-dot" style="background:#34d399; box-shadow:0 0 6px #34d399;"></span>
+        🏆 Top Rated Today
+      </div>
+      <div class="upload-card">
+        <div class="upload-zone" onclick="document.querySelector('#upload').scrollIntoView({behavior:'smooth'})">
+          <div class="upload-icon">📂</div>
+          <h3>Drop your notes here</h3>
+          <p>PDF, DOCX, Images supported</p>
+        </div>
+        <div class="recent-uploads">
+          <h4>Recently Uploaded</h4>
+          <div class="mini-note">
+            <div class="note-type-badge" style="background:rgba(124,92,252,0.2);">📊</div>
+            <div class="note-name">Organic Chemistry Ch 5–8</div>
+            <div class="note-meta">JEE · 2.3 MB</div>
+          </div>
+          <div class="mini-note">
+            <div class="note-type-badge" style="background:rgba(34,211,238,0.15);">📐</div>
+            <div class="note-name">Calculus Integration Notes</div>
+            <div class="note-meta">Class 12 · 1.1 MB</div>
+          </div>
+          <div class="mini-note">
+            <div class="note-type-badge" style="background:rgba(244,114,182,0.15);">📝</div>
+            <div class="note-name">Indian History Modern Period</div>
+            <div class="note-meta">UPSC · 3.5 MB</div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-chip chip-2">
+        <span class="chip-dot" style="background:var(--violet); box-shadow:0 0 6px var(--violet);"></span>
+        ✅ 1,200 downloads today
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-bg" id="categories">
+  <div class="section-inner">
+    <div class="section-tag">Categories</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:0;">
+      <div>
+        <h2 class="section-title">What Are You Studying?</h2>
+        <p class="section-sub">Browse notes across every major exam and subject in India.</p>
+      </div>
+      <a href="#" class="btn btn-ghost">View All →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="#" class="cat-card"><span class="cat-emoji">🔬</span><div class="cat-name">JEE / NEET</div><div class="cat-count">12,400 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">🏛️</span><div class="cat-name">UPSC / SSC</div><div class="cat-count">8,200 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">🎓</span><div class="cat-name">Class 11–12</div><div class="cat-count">15,600 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">🏦</span><div class="cat-name">Banking / RBI</div><div class="cat-count">4,300 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">💻</span><div class="cat-name">Computer Science</div><div class="cat-count">9,800 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">⚖️</span><div class="cat-name">Law / CLAT</div><div class="cat-count">3,100 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">📈</span><div class="cat-name">Commerce / CA</div><div class="cat-count">5,700 notes</div></a>
+      <a href="#" class="cat-card"><span class="cat-emoji">🎨</span><div class="cat-name">Arts & Humanities</div><div class="cat-count">2,800 notes</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE -->
+<section id="browse" style="background:var(--bg);">
+  <div class="section-inner">
+    <div class="notes-header">
+      <div>
+        <div class="section-tag">Browse</div>
+        <h2 class="section-title">Trending Notes</h2>
+      </div>
+    </div>
+    <div class="search-bar">
+      <span style="color:var(--muted); font-size:1.1rem;">🔍</span>
+      <input type="text" placeholder="Search notes, subjects, exams…">
+    </div>
+    <div class="filter-tabs" style="margin-bottom:2rem;">
+      <button class="filter-tab active">All</button>
+      <button class="filter-tab">JEE</button>
+      <button class="filter-tab">NEET</button>
+      <button class="filter-tab">UPSC</button>
+      <button class="filter-tab">Class 12</button>
+      <button class="filter-tab">Engineering</button>
+      <button class="filter-tab">Banking</button>
+    </div>
+    <div class="notes-grid">
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(124,92,252,0.25),rgba(167,139,250,0.1));">📐<span class="note-badge">PDF</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">Mathematics · JEE</div>
+          <div class="note-title">Complete Calculus Notes with Solved Problems</div>
+          <div class="note-desc">Differentiation, integration, limits with shortcut tricks and previous year questions.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#7c5cfc;">AK</div><div class="note-author-name">Arjun Kapoor</div></div>
+            <div class="note-stats"><span>⬇️ 2.4K</span><span>⭐ 4.9</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(34,211,238,0.2),rgba(34,211,238,0.05));">🧬<span class="note-badge">PDF</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">Biology · NEET</div>
+          <div class="note-title">Human Physiology — Complete Chapter Notes</div>
+          <div class="note-desc">Digestive, respiratory, circulatory systems with diagrams and memory tricks.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#22d3ee; color:#09090f;">PS</div><div class="note-author-name">Priya Sharma</div></div>
+            <div class="note-stats"><span>⬇️ 1.9K</span><span>⭐ 4.8</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(244,114,182,0.2),rgba(244,114,182,0.05));">🏛️<span class="note-badge">DOCX</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">History · UPSC</div>
+          <div class="note-title">Modern India — Freedom Movement Notes</div>
+          <div class="note-desc">Complete timeline from 1857 revolt to independence. Topper-verified, Mains-ready format.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#f472b6; color:#09090f;">RV</div><div class="note-author-name">Riya Verma</div></div>
+            <div class="note-stats"><span>⬇️ 3.1K</span><span>⭐ 4.9</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(251,191,36,0.18),rgba(251,191,36,0.04));">⚛️<span class="note-badge">PDF</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">Physics · JEE Advanced</div>
+          <div class="note-title">Electrostatics — Concept Map & Formulae</div>
+          <div class="note-desc">All formulas, derivations, and concept maps in one place. IIT topper notes.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#fbbf24; color:#09090f;">MG</div><div class="note-author-name">Mohit Gupta</div></div>
+            <div class="note-stats"><span>⬇️ 4.2K</span><span>⭐ 5.0</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(52,211,153,0.18),rgba(52,211,153,0.04));">💰<span class="note-badge">PDF</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">Economics · Class 12</div>
+          <div class="note-title">Macro Economics — Board Exam Complete Guide</div>
+          <div class="note-desc">National income, money banking, balance of payments with examples and graphs.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#34d399; color:#09090f;">SN</div><div class="note-author-name">Sneha Nair</div></div>
+            <div class="note-stats"><span>⬇️ 1.6K</span><span>⭐ 4.7</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="note-card">
+        <div class="note-card-cover" style="background:linear-gradient(135deg,rgba(124,92,252,0.18),rgba(34,211,238,0.12));">💻<span class="note-badge">PDF</span></div>
+        <div class="note-card-body">
+          <div class="note-subject">Computer Science · GATE</div>
+          <div class="note-title">Data Structures & Algorithms — GATE 2025 Prep</div>
+          <div class="note-desc">Trees, graphs, dynamic programming with complexity analysis and GATE PYQs solved.</div>
+          <div class="note-footer">
+            <div class="note-author"><div class="avatar" style="background:#7c5cfc;">KP</div><div class="note-author-name">Karan Patel</div></div>
+            <div class="note-stats"><span>⬇️ 2.8K</span><span>⭐ 4.8</span></div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="#" class="btn btn-violet btn-lg">Load More Notes →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:var(--surface);">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:600px; margin:0 auto 0.5rem;">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Simple as 1–2–3</h2>
+      <p class="section-sub" style="margin:0 auto;">Share your knowledge in minutes. Help thousands of students while earning recognition.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-number">01</div>
+        <div class="how-icon" style="background:var(--violet-dim);">📝</div>
+        <h3>Create Account</h3>
+        <p>Sign up free with your email or Google account. No hidden charges. No ads. Just pure learning.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-number">02</div>
+        <div class="how-icon" style="background:var(--cyan-dim);">📤</div>
+        <h3>Upload Your Notes</h3>
+        <p>Upload PDF, Word, or images of your notes. Add subject, topic, and exam details so others can find them.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-number">03</div>
+        <div class="how-icon" style="background:var(--green-dim);">🎯</div>
+        <h3>Earn & Learn</h3>
+        <p>Get recognized on leaderboards. Download others' notes. Grow together as a community of scholars.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPLOAD -->
+<section class="upload-section" id="upload">
+  <div class="section-inner">
+    <div class="upload-two-col">
+      <div>
+        <div class="section-tag">Upload Notes</div>
+        <h2 class="section-title">Share Your Knowledge</h2>
+        <p class="section-sub">Your notes could be a lifesaver for thousands of students. Upload today — it's completely free.</p>
+        <div class="upload-form-card">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Note Title *</label>
+              <input type="text" placeholder="e.g., Organic Chemistry Class 12">
+            </div>
+            <div class="form-group">
+              <label>Subject *</label>
+              <select>
+                <option value="">Select Subject</option>
+                <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+                <option>Biology</option><option>History</option><option>Economics</option>
+                <option>Computer Science</option><option>English</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Exam Category</label>
+              <select>
+                <option value="">Select Exam</option>
+                <option>JEE Mains / Advanced</option><option>NEET</option><option>UPSC</option>
+                <option>SSC CGL</option><option>Class 11</option><option>Class 12</option>
+                <option>GATE</option><option>Banking / IBPS</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Language</label>
+              <select>
+                <option>English</option><option>Hindi</option><option>Bengali</option>
+                <option>Tamil</option><option>Telugu</option><option>Marathi</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label>Description</label>
+            <textarea placeholder="What topics are covered? Any tips for students?"></textarea>
+          </div>
+          <div class="drop-zone-dark">
+            <div class="drop-icon">📂</div>
+            <h3>Click or drag files here</h3>
+            <p>PDF, DOCX, PNG, JPG — max 25MB per file</p>
+          </div>
+          <button class="btn btn-violet btn-lg" style="width:100%; justify-content:center; box-shadow:0 0 30px var(--violet-glow);">
+            🚀 Upload Notes Now
+          </button>
+        </div>
+      </div>
+      <div class="upload-benefits">
+        <h3>Why Share on RYNZO?</h3>
+        <div class="benefit-item"><div class="benefit-icon">🏆</div><div class="benefit-text"><h4>Earn Badges & Recognition</h4><p>Get featured on our leaderboard and earn Top Contributor badges that signal your expertise.</p></div></div>
+        <div class="benefit-item"><div class="benefit-icon">📊</div><div class="benefit-text"><h4>See Your Impact</h4><p>Track how many students downloaded and benefited from your notes in real-time.</p></div></div>
+        <div class="benefit-item"><div class="benefit-icon">🔓</div><div class="benefit-text"><h4>Unlock Premium Notes</h4><p>Contributors get access to premium content curated by IIT/AIIMS toppers — free.</p></div></div>
+        <div class="benefit-item"><div class="benefit-icon">🤝</div><div class="benefit-text"><h4>Build Your Network</h4><p>Connect with students and educators across India who share your academic passion.</p></div></div>
+        <div class="benefit-item"><div class="benefit-icon">🔒</div><div class="benefit-text"><h4>Your Content, Your Control</h4><p>You retain all rights to your notes. Delete or edit anytime. We never sell your data.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="section-tag">Student Love</div>
+      <h2 class="section-title">What Students Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I found Arjun's Calculus notes a week before JEE Mains. Cleared it with 97 percentile. RYNZO is literally a blessing for students like me."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#7c5cfc; width:36px; height:36px;">RK</div>
+          <div class="testi-info"><div class="name">Rohit Kumar</div><div class="role">JEE Mains 2024 — 97 percentile</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I uploaded my UPSC notes during lockdown not knowing what would happen. Now 3,000+ students have downloaded them. It feels incredible."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#22d3ee; color:#09090f; width:36px; height:36px;">AM</div>
+          <div class="testi-info"><div class="name">Ananya Mishra</div><div class="role">UPSC CSE 2023 Qualifier</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Best platform for NEET notes. Everything organized subject-wise and quality is way better than random Telegram channels. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:#f472b6; color:#09090f; width:36px; height:36px;">SP</div>
+          <div class="testi-info"><div class="name">Shreya Pandey</div><div class="role">NEET UG 2024 — 680/720</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-svg-wrap">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" width="42" height="42">
+              <defs>
+                <linearGradient id="flg1" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a78bfa"/><stop offset="55%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#22d3ee"/>
+                </linearGradient>
+              </defs>
+              <rect width="42" height="42" rx="11" fill="url(#flg1)"/>
+              <rect x="2" y="2" width="38" height="38" rx="9.5" fill="none" stroke="rgba(34,211,238,0.4)" stroke-width="1"/>
+              <rect x="11" y="11" width="4" height="20" rx="2" fill="white"/>
+              <path d="M15 11 Q26 11 26 17 Q26 23 15 23" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <line x1="15.5" y1="22" x2="27" y2="31" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="30" cy="13" r="2.5" fill="#22d3ee" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="logo-wordmark">RYNZO</span>
+        </a>
+        <p>India's largest free notes sharing platform. Learn from toppers. Help others succeed. Knowledge grows when it's shared.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Browse Notes</a></li>
+          <li><a href="#">Trending Today</a></li>
+          <li><a href="#">Leaderboard</a></li>
+          <li><a href="#">New Uploads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Exams</h4>
+        <ul>
+          <li><a href="#">JEE / NEET</a></li>
+          <li><a href="#">UPSC / SSC</a></li>
+          <li><a href="#">GATE</a></li>
+          <li><a href="#">Class 11–12</a></li>
+          <li><a href="#">Banking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Copyright Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 RYNZO. Made with ❤️ in India. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Twitter">𝕏</a>
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Telegram">✈️</a>
+        <a href="#" class="social-btn" title="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
